@@ -93,7 +93,7 @@ lemma finset_upper_bound {α : Type*} [Preorder α] (d : DSet α) (s : Finset α
     ∃ x ∈ d, x ∈ upperBounds s :=
   finite_upper_bound hsub s.finite_toSet
 
-def insert {X : Type} [Preorder X] {x : X} {d d' : DSet X}
+noncomputable def insert {X : Type} [Preorder X] {x : X} {d d' : DSet X}
     (hfin : d.val.Finite) (hsub : d ⊆ d') (hmem : x ∈ d') : DSet X :=
   have hu := finite_upper_bound (Set.insert_subset hmem hsub) (hfin.insert x)
   {
