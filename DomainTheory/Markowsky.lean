@@ -189,7 +189,9 @@ lemma card_image_finsets_lt (b : Finset α → α) (E : Set α) {κ : Cardinal}
         mem_range, true_or]
     refine Or.inr ⟨F.preimage ( fun x => x.val ) ?_, ?_⟩;
     · exact fun x hx y hy hxy => Subtype.ext hxy;
-    · congr ; ext x ; aesop;
+    · congr ; ext x ; simp only [Finset.mem_map, Function.Embedding.coe_subtype,
+        Subtype.exists, exists_and_right, exists_eq_right]
+      exact ⟨fun ⟨_, h⟩ => Finset.mem_preimage.1 h, fun h => ⟨hF h, Finset.mem_preimage.2 h⟩⟩
   · refine lt_of_le_of_lt ( Cardinal.mk_union_le _ _ ) ?_;
     refine lt_of_le_of_lt ( add_le_add ( Cardinal.mk_range_le ) le_rfl ) ?_;
     by_cases hE' : Infinite E <;>
